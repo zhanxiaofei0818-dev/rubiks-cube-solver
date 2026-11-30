@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>CubeSolve — Rubik's Cube solver</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #101418; color: #e8edf2; }
+  main { max-width: 860px; margin: 0 auto; padding: 20px 16px 40px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  h1 span { color: #7dd3fc; }
+  p.sub { color: #9aa7b4; margin: 0 0 18px; }
+  .net { display: grid; grid-template-columns: repeat(12, 34px); grid-template-rows: repeat(9, 34px); gap: 2px; margin: 8px 0 16px; }
+  .cell { width: 34px; height: 34px; border-radius: 6px; border: 1px solid rgba(0,0,0,.45); }
+  .cU { background: #f5f5f5; } .cR { background: #e5484d; } .cF { background: #46a758; }
+  .cD { background: #f5d90a; } .cL { background: #f76b15; } .cB { background: #3e63dd; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  button { background: #1f2a33; color: #e8edf2; border: 1px solid #33414e; border-radius: 8px; padding: 8px 14px; font-size: 15px; cursor: pointer; }
+  button:hover:not(:disabled) { background: #2a3947; }
+  button:disabled { opacity: .45; cursor: default; }
+  button.primary { background: #0e7490; border-color: #0e7490; }
+  button.primary:hover:not(:disabled) { background: #155e75; }
+  input[type=text] { background: #1f2a33; color: #e8edf2; border: 1px solid #33414e; border-radius: 8px; padding: 8px 10px; font-size: 15px; width: 220px; }
+  .moves { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+  .moves button { padding: 5px 9px; font-size: 14px; }
+  #solution { font-size: 17px; line-height: 1.7; min-height: 28px; }
+  #solution b { color: #7dd3fc; }
+  #solution .done { color: #46a758; }
+  #solution .cur { background: #0e7490; border-radius: 4px; padding: 0 4px; }
+  #status { color: #9aa7b4; min-height: 20px; }
+  .stat { color: #9aa7b4; font-size: 14px; }
+  .stat b { color: #e8edf2; }
+  @media (max-width: 520px) { .net { grid-template-columns: repeat(12, 26px); grid-template-rows: repeat(9, 26px); } .cell { width: 26px; height: 26px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>CubeSolve <span>— Rubik's Cube solver</span></h1>
+  <p class="sub">The same two-phase solver as <code>main.ts</code>, running in your browser. Scramble it, solve it, step through the solution, or type your own moves.</p>
+  <div class="net" id="net" aria-label="Cube net"></div>
+  <div class="row stat"><span>State: <b id="state">solved</b></span><span>Solution step: <b id="applied">0</b></span><span>Solution: <b id="sollen">—</b></span></div>
+  <div class="row">
+    <button class="primary" id="scramble">Scramble</button>
+    <button class="primary" id="solve">Solve</button>
+    <button id="reset">Reset</button>
+    <button id="prev" disabled>◀ Prev</button>
+    <button id="next" disabled>Next ▶</button>
+    <button id="play" disabled>Play</button>
+  </div>
+  <div class="row">
+    <input type="text" id="moveinput" placeholder="Moves, e.g. R U R' U'" aria-label="Move input">
+    <button id="apply">Apply moves</button>
+    <span id="inputmsg" class="stat"></span>
+  </div>
+  <div class="moves" id="facebuttons"></div>
+  <div id="solution"></div>
+  <div id="status">Tables not built yet — press Solve (about a second, once).</div>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>
